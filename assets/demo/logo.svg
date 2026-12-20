@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="Birthday Gift Web Template Emblem">
+  <defs>
+    <linearGradient id="badgeBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2b1222"/>
+      <stop offset="100%" stop-color="#5e2140"/>
+    </linearGradient>
+    <linearGradient id="roseGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe0eb"/>
+      <stop offset="50%" stop-color="#f29bb8"/>
+      <stop offset="100%" stop-color="#d46e91"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="144" height="144" rx="34" fill="url(#badgeBg)" stroke="#e894b3" stroke-opacity="0.45" stroke-width="2"/>
+  <circle cx="80" cy="80" r="54" fill="none" stroke="#f2a7c3" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <path d="M80 107l-2.4-2.2C63 91.6 54 83.4 54 73.2c0-8.2 6.4-14.6 14.6-14.6 4.7 0 9.1 2.2 11.4 5.6 2.3-3.4 6.7-5.6 11.4-5.6 8.2 0 14.6 6.4 14.6 14.6 0 10.2-9 18.4-23.6 31.6L80 107z" fill="url(#roseGold)"/>
+  <circle cx="42" cy="42" r="2.2" fill="#ffe5ee" fill-opacity="0.65"/>
+  <circle cx="118" cy="44" r="1.8" fill="#ffe5ee" fill-opacity="0.5"/>
+  <circle cx="116" cy="118" r="2.4" fill="#f2a7c3" fill-opacity="0.55"/>
+</svg>
