@@ -738,7 +738,7 @@ body.is-hero-bokeh .ambient-glow {
   }
 }
 
-/* Polaroid Stack Wrapper (menampilkan tumpukan lembar sesuai jumlah foto) */
+/* Polaroid Stack Wrapper (displays stacked layers proportional to photo count) */
 .moment-stack-btn {
   position: relative;
   background: transparent;
@@ -769,7 +769,7 @@ body.is-hero-bokeh .ambient-glow {
   z-index: 5;
 }
 
-/* Lembar Polaroid di Belakang (Fanned Stack Layers) */
+/* Back Polaroid Sheets (Fanned Stack Layers) */
 .polaroid-stack-layer {
   position: absolute;
   inset: 0;
@@ -781,7 +781,7 @@ body.is-hero-bokeh .ambient-glow {
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Layer 1 (paling dekat dengan kartu utama) */
+/* Layer 1 (closest to the front card) */
 .polaroid-stack-layer.layer-1 {
   background-color: #f4eef0;
   transform: translate(5px, 4px) rotate(3.2deg);
@@ -802,7 +802,7 @@ body.is-hero-bokeh .ambient-glow {
   z-index: -1;
 }
 
-/* Layer 4 (untuk momen yang fotonya banyak >= 5) */
+/* Layer 4 (for moments with 5 or more photos) */
 .polaroid-stack-layer.layer-4 {
   background-color: #d4c9ce;
   transform: translate(17px, 14px) rotate(11.5deg);
@@ -822,7 +822,7 @@ body.is-hero-bokeh .ambient-glow {
   transform: translate(23px, 17px) rotate(15deg);
 }
 
-/* Kartu Polaroid Utama (Paling Depan) */
+/* Main Front Polaroid Card */
 .memory-polaroid-card {
   position: relative;
   z-index: 2;
