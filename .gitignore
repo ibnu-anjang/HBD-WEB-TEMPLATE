@@ -1,0 +1,11 @@
+# Personal media folders (ignored so private assets are never committed accidentally)
+assets/moments/
+assets/photos/
+assets/video/
+assets/music/
+assets/raw-archives/
+
+# OS & local helper files
+.DS_Store
+Thumbs.db
+serve.py
