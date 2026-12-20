@@ -2,14 +2,14 @@
  * ============================================================================
  * ROMANTIC 1:1 BIRTHDAY INTERACTIVE ENGINE (app.js)
  * ============================================================================
- * Mengatur:
- * - State perpindahan 8 Scene dengan mulus
- * - Countdown ke target tanggal ulang tahun (atau Preview mode cepat)
- * - Partikel bintang & Heart Bokeh di Scene 3 + Confetti di Scene 2
- * - Efek ketik surat otomatis (Scene 4) & teks penutup (Scene 8)
- * - Galeri Polaroid dengan fallback jujur jika foto belum dimasukkan
- * - Custom Video Player Portrait dengan fitur Auto-Pause BGM
- * - BGM Player dengan fallback synthesizer piano romantis jika MP3 belum ada
+ * Controls:
+ * - Smooth 8-scene state transitions
+ * - Birthday countdown to target date (or fast Preview mode)
+ * - Starfield & heart-bokeh particles in Scene 3 + Confetti in Scene 2
+ * - Typewriter letter effect (Scene 4) & rotating closing titles (Scene 8)
+ * - Polaroid gallery with graceful placeholder fallback
+ * - Custom portrait/landscape video player with automatic BGM pause
+ * - Global BGM controller with built-in romantic piano synth fallback
  */
 
 (function () {
@@ -236,7 +236,7 @@
         if (!isCountdownUnlocked) {
           const hintEl = document.getElementById("s1-hint-text");
           if (hintEl) {
-            hintEl.textContent = "Sabar yaa, tunggu hitung mundurnya selesai dulu...";
+            hintEl.textContent = "Hold on, please wait until the countdown finishes...";
           }
           return;
         }
@@ -379,13 +379,13 @@
         frame.innerHTML = "";
         const tag = document.createElement("span");
         tag.className = "polaroid-fallback-tag";
-        tag.textContent = item.caption || "[FOTO " + (idx + 1) + "]";
+        tag.textContent = item.caption || "[PHOTO " + (idx + 1) + "]";
         frame.appendChild(tag);
       }
 
       if (item.src && item.src.trim() !== "") {
         const img = document.createElement("img");
-        img.alt = item.caption || "Foto Kenangan " + (idx + 1);
+        img.alt = item.caption || "Memory Photo " + (idx + 1);
         img.addEventListener("error", showHeroFallback);
         img.src = item.src;
         frame.appendChild(img);
@@ -418,13 +418,13 @@
     moments.forEach((moment, idx) => {
       const photosList = Array.isArray(moment.photos) ? moment.photos : [];
       const coverSrc = moment.cover || (photosList[0] || "");
-      const titleText = moment.title || "Momen " + String(idx + 1).padStart(2, "0");
+      const titleText = moment.title || "Moment " + String(idx + 1).padStart(2, "0");
 
       // Wrapper button that holds the fanned stack layers + main front polaroid
       const stackBtn = document.createElement("button");
       stackBtn.type = "button";
       stackBtn.className = "moment-stack-btn";
-      stackBtn.setAttribute("aria-label", "Buka album " + titleText + " (" + photosList.length + " foto)");
+      stackBtn.setAttribute("aria-label", "Open album " + titleText + " (" + photosList.length + " photos)");
 
       // Add fanned polaroid stack layers behind the front card proportional to photo count (up to 4 back sheets)
       const extraSheetsCount = Math.min(4, Math.max(0, photosList.length - 1));
@@ -448,11 +448,11 @@
 
         const badge = document.createElement("span");
         badge.className = "memory-placeholder-tag";
-        badge.textContent = "[MOMEN " + String(idx + 1).padStart(2, "0") + "]";
+        badge.textContent = "[MOMENT " + String(idx + 1).padStart(2, "0") + "]";
 
         const hint = document.createElement("span");
         hint.className = "memory-placeholder-hint";
-        hint.textContent = moment.folder || "assets/moments/momen-" + String(idx + 1).padStart(2, "0");
+        hint.textContent = moment.folder || "assets/moments/moment-" + String(idx + 1).padStart(2, "0");
 
         wrap.appendChild(badge);
         wrap.appendChild(hint);
@@ -572,7 +572,7 @@
     if (!modal) return;
 
     activeModalPhotos = Array.isArray(moment.photos) ? moment.photos : [];
-    activeModalTitle = moment.title || "Momen " + String(idx + 1).padStart(2, "0");
+    activeModalTitle = moment.title || "Moment " + String(idx + 1).padStart(2, "0");
     activeModalIndex = 0;
 
     if (titleEl) titleEl.textContent = activeModalTitle;
@@ -601,7 +601,7 @@
       const dot = document.createElement("button");
       dot.type = "button";
       dot.className = "moment-dot" + (idx === activeModalIndex ? " is-active" : "");
-      dot.setAttribute("aria-label", "Lihat foto " + (idx + 1));
+      dot.setAttribute("aria-label", "View photo " + (idx + 1));
       dot.addEventListener("click", () => {
         if (idx !== activeModalIndex) {
           updateModalSlide(idx, true);
@@ -647,7 +647,7 @@
       imgEl.classList.add("is-fading");
       modalFadeTimer = setTimeout(() => {
         imgEl.src = nextSrc;
-        imgEl.alt = activeModalTitle + " - Foto " + (targetIdx + 1);
+        imgEl.alt = activeModalTitle + " - Photo " + (targetIdx + 1);
         imgEl.onload = () => {
           imgEl.classList.remove("is-fading");
         };
@@ -658,7 +658,7 @@
     } else {
       imgEl.classList.remove("is-fading");
       imgEl.src = nextSrc;
-      imgEl.alt = activeModalTitle + " - Foto " + (targetIdx + 1);
+      imgEl.alt = activeModalTitle + " - Photo " + (targetIdx + 1);
     }
   }
 
@@ -711,7 +711,7 @@
         if (isAutoScrolling) return;
         const distanceFromBottom =
           scrollBox.scrollHeight - scrollBox.scrollTop - scrollBox.clientHeight;
-        // Jika user scroll ke atas lebih dari 45px, jangan paksa tarik ke bawah
+        // Do not force-scroll down if user scrolled up more than 45px
         userScrolledUp = distanceFromBottom > 45;
       };
     }
@@ -1172,8 +1172,8 @@
       clearTimeout(letterTypingTimer);
       letterTypingTimer = null;
     }
-    // Saat Replay diklik setelah kado pernah dibuka, langsung masuk ke Scene 2 (Kotak Kado)
-    // supaya tidak perlu menunggu countdown ulang.
+    // When Replay is clicked after the gift was opened, jump straight to Scene 2 (Gift Box)
+    // so the user does not have to wait through the countdown again.
     goToScene(2);
   }
 

@@ -1,22 +1,22 @@
 /**
  * ============================================================================
- * TEMPLATE KONFIGURASI PRIBADI (COPY KE `config.js` UNTUK KUSTOMISASI)
+ * PERSONAL CONFIGURATION TEMPLATE (COPY TO `config.js` TO CUSTOMIZE)
  * ============================================================================
- * Semua teks, tanggal target, foto, video, dan musik latar diatur di file ini.
- * Simpan foto pribadi Anda di `assets/moments/`, video di `assets/video/`,
- * dan lagu di `assets/music/` (folder tersebut diabaikan oleh `.gitignore`).
+ * All text, target dates, photos, videos, and background music are managed here.
+ * Place your private photos inside `assets/moments/`, videos inside `assets/video/`,
+ * and audio inside `assets/music/` (these folders are ignored by `.gitignore`).
  */
 
 window.HBD_CONFIG = {
-  // 1. Countdown Target (ISO 8601 + timezone offset, contoh WIB: +07:00)
+  // 1. Countdown Target (ISO 8601 + timezone offset, e.g. +07:00)
   targetDate: "2026-12-31T00:00:00+07:00",
-  previewMode: false, // Set `true` saat testing, `false` saat siap rilis
+  previewMode: false, // Set to `true` while testing, `false` before sharing live
   previewSeconds: 5,
 
-  // 2. Musik Latar (Kosongkan `src` untuk memakai synthesizer piano bawaan)
+  // 2. Background Music (leave `src` empty to use the built-in piano synth)
   music: {
     src: "assets/music/bgm.mp3",
-    title: "Judul Lagu Favorit",
+    title: "Your Favorite Song",
     volume: 0.65
   },
 
@@ -33,13 +33,13 @@ window.HBD_CONFIG = {
     readyButton: "OPEN HER GIFT"
   },
 
-  // 4. Scene 2: Kotak Kado
+  // 4. Scene 2: Gift Box
   scene2: {
     eyebrow: "SOMETHING FOR YOU",
     instruction: "Click to open your gift"
   },
 
-  // 5. Scene 3: Hero & 6 Polaroid Melayang
+  // 5. Scene 3: Hero & 6 Floating Polaroids
   scene3: {
     eyebrow: "A LOVE LETTER FOR YOU",
     titleLine1: "Your",
@@ -47,41 +47,41 @@ window.HBD_CONFIG = {
     subtitle: "Created with love, just for you",
     buttonText: "READ MY LETTER",
     floatingPolaroids: [
-      { src: "assets/moments/momen-01/foto-01.jpg", caption: "Moment 1" },
-      { src: "assets/moments/momen-02/foto-01.jpg", caption: "Moment 2" },
-      { src: "assets/moments/momen-03/foto-01.jpg", caption: "Moment 3" },
-      { src: "assets/moments/momen-04/foto-01.jpg", caption: "Moment 4" },
-      { src: "assets/moments/momen-05/foto-01.jpg", caption: "Moment 5" },
-      { src: "assets/moments/momen-06/foto-01.jpg", caption: "Moment 6" }
+      { src: "assets/moments/moment-01/photo-01.jpg", caption: "Moment 1" },
+      { src: "assets/moments/moment-02/photo-01.jpg", caption: "Moment 2" },
+      { src: "assets/moments/moment-03/photo-01.jpg", caption: "Moment 3" },
+      { src: "assets/moments/moment-04/photo-01.jpg", caption: "Moment 4" },
+      { src: "assets/moments/moment-05/photo-01.jpg", caption: "Moment 5" },
+      { src: "assets/moments/moment-06/photo-01.jpg", caption: "Moment 6" }
     ]
   },
 
-  // 6. Scene 4: Surat Ulang Tahun (Typewriter)
+  // 6. Scene 4: Birthday Letter (Typewriter)
   scene4: {
     title: "Happy Birthday",
     greeting: "HAPPY BIRTHDAY MY LOVE",
     paragraphs: [
-      "Tulis paragraf pembuka surat Anda di sini.",
-      "Tambahkan cerita, ucapan terima kasih, dan doa terbaik Anda."
+      "Write your opening paragraph here.",
+      "Add your favorite shared memories, gratitude, and heartfelt wishes."
     ],
     typeSpeedMs: 26,
     buttonText: "OUR MEMORIES"
   },
 
-  // 7. Scene 5: Galeri Album Polaroid
+  // 7. Scene 5: Polaroid Album Gallery
   scene5: {
     title: "Our Memories",
-    subtitle: "every moment captured in love (klik kartu untuk buka album)",
+    subtitle: "every moment captured in love (click a card to open album)",
     buttonText: "WATCH VIDEOS",
     moments: [
       {
-        id: "momen-01",
+        id: "moment-01",
         title: "First Date",
-        folder: "assets/moments/momen-01",
-        cover: "assets/moments/momen-01/foto-01.jpg",
+        folder: "assets/moments/moment-01",
+        cover: "assets/moments/moment-01/photo-01.jpg",
         photos: [
-          "assets/moments/momen-01/foto-01.jpg",
-          "assets/moments/momen-01/foto-02.jpg"
+          "assets/moments/moment-01/photo-01.jpg",
+          "assets/moments/moment-01/photo-02.jpg"
         ]
       }
     ]
@@ -91,7 +91,7 @@ window.HBD_CONFIG = {
   scene6: {
     title: "A Moment For You",
     subtitle: "special video memories",
-    orientation: "portrait", // "portrait" atau "landscape"
+    orientation: "portrait", // "portrait" or "landscape"
     buttonText: "BIRTHDAY WISHES",
     videos: [
       {
@@ -105,11 +105,11 @@ window.HBD_CONFIG = {
   scene7: {
     title: "Birthday Wishes",
     subtitle: "For My Favorite Person",
-    message: "Tulis doa dan harapan terbaik Anda di sini.",
+    message: "Write your warmest birthday wishes and hopes here.",
     buttonText: "ONE MORE THING"
   },
 
-  // 10. Scene 8: Penutup
+  // 10. Scene 8: Closing
   scene8: {
     rotatingTitles: ["Happy Birthday", "My Favorite Person", "Always With Love"],
     line1: "Thank you for being part of my life.",

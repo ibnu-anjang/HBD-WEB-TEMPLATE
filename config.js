@@ -2,26 +2,26 @@
  * ============================================================================
  * BIRTHDAY WEB TEMPLATE CONFIGURATION (DEMO MODE ENABLED)
  * ============================================================================
- * Live Demo menggunakan mode preview (3 detik) dan aset placeholder SVG.
- * Untuk penggunaan pribadi, ikuti panduan di README.md atau config.example.js.
+ * The live demo runs in fast preview mode (3 seconds) with SVG placeholders.
+ * For personal deployment, follow the instructions in README.md or config.example.js.
  */
 
 window.HBD_CONFIG = {
   // --------------------------------------------------------------------------
-  // 1. PENGATURAN COUNTDOWN (SCENE 1)
+  // 1. COUNTDOWN SETTINGS (SCENE 1)
   // --------------------------------------------------------------------------
   targetDate: "2026-12-31T00:00:00+07:00",
 
-  // Di Live Demo diset true agar pengunjung dapat langsung mencoba seluruh scene.
-  // Ubah ke false saat deployment pribadi agar terkunci sesuai targetDate.
+  // Enabled in the public live demo so visitors can preview all scenes right away.
+  // Set to `false` in your private deployment to lock until `targetDate`.
   previewMode: true,
   previewSeconds: 3,
 
   // --------------------------------------------------------------------------
-  // 2. MUSIK LATAR / BGM (GLOBAL)
+  // 2. BACKGROUND MUSIC / BGM (GLOBAL)
   // --------------------------------------------------------------------------
-  // Kosongkan `src` untuk memakai synthesizer piano romantis bawaan (Web Audio API),
-  // atau isi dengan path MP3 lokal Anda (contoh: "assets/music/bgm.mp3").
+  // Leave `src` empty to use the built-in romantic piano synth (Web Audio API),
+  // or point to a local MP3 file (e.g., "assets/music/bgm.mp3").
   music: {
     src: "",
     title: "Built-in Romantic Piano Synth",
@@ -29,7 +29,7 @@ window.HBD_CONFIG = {
   },
 
   // --------------------------------------------------------------------------
-  // 3. SCENE 1: TEKS COUNTDOWN
+  // 3. SCENE 1: COUNTDOWN TEXT
   // --------------------------------------------------------------------------
   scene1: {
     eyebrow: "COUNTING THE MOMENTS",
@@ -44,7 +44,7 @@ window.HBD_CONFIG = {
   },
 
   // --------------------------------------------------------------------------
-  // 4. SCENE 2: KOTAK KADO
+  // 4. SCENE 2: GIFT BOX
   // --------------------------------------------------------------------------
   scene2: {
     eyebrow: "A LITTLE SURPRISE",
@@ -52,7 +52,7 @@ window.HBD_CONFIG = {
   },
 
   // --------------------------------------------------------------------------
-  // 5. SCENE 3: HERO & 6 POLAROID MELAYANG
+  // 5. SCENE 3: HERO & 6 FLOATING POLAROIDS
   // --------------------------------------------------------------------------
   scene3: {
     eyebrow: "A LOVE LETTER FOR YOU",
@@ -71,7 +71,7 @@ window.HBD_CONFIG = {
   },
 
   // --------------------------------------------------------------------------
-  // 6. SCENE 4: SURAT ULANG TAHUN (EFEK KETIK OTOMATIS)
+  // 6. SCENE 4: BIRTHDAY LETTER (AUTO-TYPING EFFECT)
   // --------------------------------------------------------------------------
   scene4: {
     title: "Happy Birthday",
@@ -88,15 +88,15 @@ window.HBD_CONFIG = {
   },
 
   // --------------------------------------------------------------------------
-  // 7. SCENE 5: GALERI ALBUM POLAROID ("OUR MEMORIES")
+  // 7. SCENE 5: POLAROID ALBUM GALLERY ("OUR MEMORIES")
   // --------------------------------------------------------------------------
   scene5: {
     title: "Our Memories",
-    subtitle: "every moment captured in love (klik kartu untuk buka album)",
+    subtitle: "every moment captured in love (click a card to open album)",
     buttonText: "WATCH VIDEOS",
     moments: [
       {
-        id: "momen-01",
+        id: "moment-01",
         title: "First Hello",
         folder: "assets/demo",
         cover: "assets/demo/moment-01.svg",
@@ -107,7 +107,7 @@ window.HBD_CONFIG = {
         ]
       },
       {
-        id: "momen-02",
+        id: "moment-02",
         title: "Coffee & Talks",
         folder: "assets/demo",
         cover: "assets/demo/moment-02.svg",
@@ -117,7 +117,7 @@ window.HBD_CONFIG = {
         ]
       },
       {
-        id: "momen-03",
+        id: "moment-03",
         title: "Golden Hour",
         folder: "assets/demo",
         cover: "assets/demo/moment-03.svg",
@@ -128,7 +128,7 @@ window.HBD_CONFIG = {
         ]
       },
       {
-        id: "momen-04",
+        id: "moment-04",
         title: "Little Adventures",
         folder: "assets/demo",
         cover: "assets/demo/moment-04.svg",
@@ -138,7 +138,7 @@ window.HBD_CONFIG = {
         ]
       },
       {
-        id: "momen-05",
+        id: "moment-05",
         title: "Night Walk",
         folder: "assets/demo",
         cover: "assets/demo/moment-05.svg",
@@ -148,7 +148,7 @@ window.HBD_CONFIG = {
         ]
       },
       {
-        id: "momen-06",
+        id: "moment-06",
         title: "Always & Forever",
         folder: "assets/demo",
         cover: "assets/demo/moment-06.svg",
@@ -162,9 +162,9 @@ window.HBD_CONFIG = {
   },
 
   // --------------------------------------------------------------------------
-  // 8. SCENE 6: BAGIAN VIDEO ("A MOMENT FOR YOU")
+  // 8. SCENE 6: VIDEO SECTION ("A MOMENT FOR YOU")
   // --------------------------------------------------------------------------
-  // `src: ""` menampilkan simulasi player interaktif & demo auto-pause BGM.
+  // Leaving `src: ""` shows the interactive placeholder & BGM auto-pause demo.
   scene6: {
     title: "A Moment For You",
     subtitle: "special video memories",
@@ -194,7 +194,7 @@ window.HBD_CONFIG = {
   },
 
   // --------------------------------------------------------------------------
-  // 10. SCENE 8: PENUTUP ("CLOSING")
+  // 10. SCENE 8: CLOSING
   // --------------------------------------------------------------------------
   scene8: {
     rotatingTitles: [
